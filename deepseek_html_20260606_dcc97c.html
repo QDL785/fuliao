@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>重庆火锅 · 辅料小词典 | 汉语学习平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff5f5;
+            font-family: 'Segoe UI', 'Roboto', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            color: #2c2c2c;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(180, 40, 40, 0.2);
+            overflow: hidden;
+            padding: 2rem 1.8rem 2.5rem 1.8rem;
+            transition: all 0.2s;
+        }
+
+        .hero {
+            text-align: center;
+            border-bottom: 3px solid #dc2f2f;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b91c1c, #e64b2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0;
+        }
+
+        .hero h1::before {
+            content: "🥘";
+            font-size: 2.5rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #c0392b;
+            margin-right: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .hero h1::after {
+            content: "🌶️";
+            font-size: 2.5rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #c0392b;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem 1.6rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .dish-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease-in-out;
+            box-shadow: 0 6px 14px rgba(190, 50, 30, 0.08);
+            border: 1px solid #ffe0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px rgba(200, 60, 40, 0.25);
+            border-color: #f0b3b3;
+        }
+
+        .img-wrapper {
+            background: #fef7f7;
+            padding: 1rem 1rem 0rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 190px;
+            border-bottom: 2px solid #ffdede;
+        }
+
+        .dish-img {
+            max-width: 100%;
+            max-height: 160px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.02);
+        }
+
+        .dish-info {
+            padding: 1.2rem 1rem 1.5rem 1rem;
+            text-align: center;
+            flex: 1;
+        }
+
+        .dish-name-cn {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #bc2a2a;
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .pinyin {
+            font-size: 1rem;
+            color: #b1624b;
+            background: #fff1ed;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin: 0.6rem 0;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .english {
+            font-size: 0.9rem;
+            color: #6f4e3e;
+            background: #fef7f2;
+            padding: 0.3rem 0.7rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-style: normal;
+            font-weight: 500;
+            border-left: 3px solid #e25c3a;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero h1::before,
+            .hero h1::after {
+                font-size: 1.8rem;
+            }
+            .dish-name-cn {
+                font-size: 1.6rem;
+            }
+            .menu-grid {
+                gap: 1.3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>重庆火锅 · 辅料小词典</h1>
+    </div>
+
+    <!-- 辅料网格展示区：8种经典火锅蘸料/辅料 -->
+    <div class="menu-grid">
+        <!-- 1. 大蒜 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="大蒜.jpg" alt="大蒜 | garlic" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E5%A4%A7%E8%92%9C.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">大蒜</div>
+                <div class="pinyin">dà suàn</div>
+                <div class="english">Garlic</div>
+            </div>
+        </div>
+        <!-- 2. 香油 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="香油.jpg" alt="香油 | sesame oil" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%A6%99%E6%B2%B9.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">香油</div>
+                <div class="pinyin">xiāng yóu</div>
+                <div class="english">Sesame Oil</div>
+            </div>
+        </div>
+        <!-- 3. 小葱 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="小葱.jpg" alt="小葱 | scallion" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E5%B0%8F%E8%91%B1.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">小葱</div>
+                <div class="pinyin">xiǎo cōng</div>
+                <div class="english">Scallion</div>
+            </div>
+        </div>
+        <!-- 4. 辣椒 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="辣椒.jpg" alt="辣椒 | chili pepper" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E8%BE%A3%E6%A4%92.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">辣椒</div>
+                <div class="pinyin">là jiāo</div>
+                <div class="english">Chili Pepper</div>
+            </div>
+        </div>
+        <!-- 5. 香菜 (png格式) -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="香菜.png" alt="香菜 | cilantro" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%A6%99%E8%8F%9C.png%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">香菜</div>
+                <div class="pinyin">xiāng cài</div>
+                <div class="english">Cilantro / Coriander</div>
+            </div>
+        </div>
+        <!-- 6. 香醋 (png格式) -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="香醋.png" alt="香醋 | aromatic vinegar" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%A6%99%E9%86%8B.png%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">香醋</div>
+                <div class="pinyin">xiāng cù</div>
+                <div class="english">Aromatic Vinegar</div>
+            </div>
+        </div>
+        <!-- 7. 白芝麻 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="白芝麻.jpg" alt="白芝麻 | white sesame" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E7%99%BD%E8%8A%9D%E9%BA%BB.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">白芝麻</div>
+                <div class="pinyin">bái zhī ma</div>
+                <div class="english">White Sesame</div>
+            </div>
+        </div>
+        <!-- 8. 鱼腥草 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="鱼腥草.jpg" alt="鱼腥草 | houttuynia" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%B1%BC%E8%85%A5%E8%8D%89.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">鱼腥草</div>
+                <div class="pinyin">yú xīng cǎo</div>
+                <div class="english">Houttuynia / Fish Mint</div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
